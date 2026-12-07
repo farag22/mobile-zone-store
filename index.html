@@ -165,6 +165,7 @@ footer {
   color: var(--ink2);
 }
 footer b { color: var(--ink); }
+.sampleline { font-size: 12px; color: var(--ink2); margin: -6px 0 10px; }
 dialog {
   border: none;
   border-radius: 18px;
@@ -208,7 +209,7 @@ dialog::backdrop { background: rgba(0,0,0,.4); }
 
 <header class="top">
   <div class="wrap">
-    <div class="brand">موبايل زون<small>الدفع عند الاستلام</small></div>
+    <div class="brand">موبايل زون<small>نموذج تجريبي لمتجر إكسسوارات</small></div>
     <button class="cartbtn" id="cartBtn" type="button">السلة فاضية</button>
   </div>
 </header>
@@ -224,25 +225,27 @@ dialog::backdrop { background: rgba(0,0,0,.4); }
   <p class="note" id="countNote"></p>
 
   <div class="demobox">
-    <b>ده نموذج تجريبي:</b> المنتجات والصور والأسعار هنا للعرض بس، وهتتبدل بمنتجاتك وصورك وأسعارك الحقيقية، واسم المتجر هيتحط اسم محلك.
+    <b>ده نموذج تجريبي:</b> المنتجات والصور والأسعار وشروط التوصيل والدفع والاستبدال هنا أمثلة للعرض بس، وكلها هتتبدل بمنتجاتك وشروطك الحقيقية بعد الاتفاق، واسم المتجر هيتحط اسم محلك.
   </div>
 
   <section class="why">
     <h2>ليه تطلب مننا؟</h2>
+    <p class="sampleline">الشروط دي مثال للعرض، والشروط النهائية بتتفق عليها مع صاحب المتجر.</p>
     <ol>
-      <li>تدفع كاش عند الاستلام، من غير أي دفع إلكتروني.</li>
-      <li>توصيل لكل المحافظات خلال يومين لثلاثة.</li>
-      <li>لو المنتج فيه عيب مصنعي، بنستبدله فورا.</li>
+      <li>ممكن الدفع يكون كاش عند الاستلام، من غير أي دفع إلكتروني.</li>
+      <li>ممكن التوصيل يبقى لكل المحافظات، والمدة بتتحدد مع صاحب المتجر.</li>
+      <li>ممكن يكون فيه استبدال للمنتج المعيب، حسب سياسة المتجر.</li>
     </ol>
   </section>
 
   <section class="info">
     <h2>التوصيل والدفع</h2>
+    <p class="sampleline">أمثلة للعرض فقط، وتتحدد بالاتفاق مع صاحب المتجر.</p>
     <div class="facts">
-      <div class="fact"><b>التوصيل</b><span>كل محافظات مصر</span></div>
-      <div class="fact"><b>مدة التوصيل</b><span>من يومين لثلاثة</span></div>
-      <div class="fact"><b>الدفع</b><span>كاش عند الاستلام</span></div>
-      <div class="fact"><b>تكلفة الشحن</b><span>بتتحدد حسب المحافظة وبتتأكد في الواتساب</span></div>
+      <div class="fact"><b>التوصيل</b><span>مثال: كل محافظات مصر</span></div>
+      <div class="fact"><b>مدة التوصيل</b><span>مثال: من يومين لثلاثة</span></div>
+      <div class="fact"><b>الدفع</b><span>مثال: كاش عند الاستلام</span></div>
+      <div class="fact"><b>تكلفة الشحن</b><span>مثال: بتتحدد حسب المحافظة وبتتأكد في الواتساب</span></div>
     </div>
   </section>
 </main>
@@ -357,7 +360,7 @@ function renderCartBody() {
   }
   const total = cartTotal();
   const lines = items.map(p => `- ${p.name} ×${ar(cart[p.id])} = ${egp(cart[p.id] * p.price)}`);
-  const msg = ['طلب جديد من المتجر:', ...lines, `الإجمالي: ${egp(total)}`, '(الدفع عند الاستلام)'].join('\n');
+  const msg = ['طلب جديد من المتجر (نموذج تجريبي):', ...lines, `الإجمالي: ${egp(total)}`, '(الدفع عند الاستلام - مثال)'].join('\n');
   const waUrl = `https://wa.me/${SHOP_WA}?text=${encodeURIComponent(msg)}`;
   cartBody.innerHTML = `
     ${items.map(p => `
@@ -375,7 +378,7 @@ function renderCartBody() {
         <span class="linetotal">${egp(cart[p.id] * p.price)}</span>
       </div>`).join('')}
     <div class="total"><span>الإجمالي</span><span class="price">${egp(total)}</span></div>
-    <p class="hint">لما تدوس زرار الطلب، واتساب هيتفتح برسالة فيها كل تفاصيل طلبك جاهزة، تبعتها وخلاص.</p>
+    <p class="hint">لما تدوس زرار الطلب، واتساب هيتفتح برسالة فيها كل تفاصيل طلبك جاهزة. ده نموذج للعرض: مفيش طلب حقيقي بيتسجل من هنا.</p>
     <a class="wabtn" href="${waUrl}" target="_blank" rel="noopener">اطلب عبر واتساب</a>`;
 }
 
