@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>موبايل زون | إكسسوارات موبايلات</title>
+<meta name="description" content="كل إكسسوارات موبايلك في مكان واحد. اختار، ضيف للسلة، واطلب بضغطة على واتساب.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #251f21;
+  --ink2: #585254;
+  --teal: #3d8a7a;
+  --sand: #f4efec;
+  --hairline: #eae9ea;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Cairo', sans-serif;
+  background: var(--sand);
+  color: var(--ink);
+  line-height: 1.6;
+}
+.wrap { max-width: 1000px; margin: 0 auto; padding: 0 16px; }
+header.top {
+  background: #fff;
+  border-bottom: 1px solid var(--hairline);
+  padding: 14px 0;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.brand { font-size: 22px; font-weight: 800; }
+.brand small { display: block; font-size: 12px; font-weight: 600; color: var(--teal); }
+.cartbtn {
+  border: none;
+  border-radius: 8px;
+  background: var(--teal);
+  color: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 10px 16px;
+  min-height: 44px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.hero { text-align: center; padding: 28px 0 8px; }
+.hero h1 { font-size: 26px; font-weight: 800; }
+.hero p { color: var(--ink2); font-size: 15px; margin-top: 6px; }
+.cats { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; padding: 16px 0; }
+.cat {
+  border: 1px solid var(--hairline);
+  background: #fff;
+  border-radius: 999px;
+  padding: 8px 16px;
+  min-height: 44px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink2);
+  cursor: pointer;
+}
+.cat.on { background: var(--teal); border-color: var(--teal); color: #fff; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  padding-bottom: 12px;
+}
+@media (min-width: 700px) { .grid { grid-template-columns: repeat(3, 1fr); gap: 16px; } }
+@media (min-width: 960px) { .grid { grid-template-columns: repeat(4, 1fr); } }
+.card {
+  background: #fff;
+  border: 1px solid var(--hairline);
+  border-radius: 14px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.card img {
+  width: 100%;
+  aspect-ratio: 1/1;
+  object-fit: cover;
+  border-radius: 10px;
+  background: var(--sand);
+}
+.pname { font-weight: 700; font-size: 14px; }
+.pdetail { font-size: 12px; color: var(--ink2); }
+.prow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 6px;
+}
+.price { font-weight: 800; color: var(--teal); font-size: 15px; white-space: nowrap; }
+.add {
+  border: none;
+  border-radius: 8px;
+  background: var(--teal);
+  color: #fff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 8px 14px;
+  min-height: 40px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.stepper { display: inline-flex; align-items: center; gap: 10px; direction: ltr; }
+.step {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid var(--hairline);
+  background: #fff;
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.qty { font-weight: 700; min-width: 16px; text-align: center; }
+.note { text-align: center; font-size: 12px; color: var(--ink2); padding: 4px 0 18px; }
+section.why { background: #fff; border-top: 1px solid var(--hairline); padding: 22px 0; }
+section.why h2, section.info h2 { font-size: 19px; font-weight: 800; margin-bottom: 10px; }
+.why ol { padding-inline-start: 20px; color: var(--ink2); font-size: 14px; }
+.why li { margin-bottom: 6px; }
+section.info { padding: 22px 0; }
+.facts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 560px) { .facts { grid-template-columns: 1fr; } }
+.fact { background: #fff; border: 1px solid var(--hairline); border-radius: 12px; padding: 10px 14px; }
+.fact b { display: block; font-size: 13px; }
+.fact span { font-size: 13px; color: var(--ink2); }
+.demobox {
+  background: #fff8e6;
+  border: 1px solid #f0e2b6;
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: 13px;
+  color: #6b5d2a;
+  margin: 0 0 20px;
+}
+footer {
+  border-top: 1px solid var(--hairline);
+  background: #fff;
+  text-align: center;
+  padding: 18px 0;
+  font-size: 13px;
+  color: var(--ink2);
+}
+footer b { color: var(--ink); }
+dialog {
+  border: none;
+  border-radius: 18px;
+  padding: 20px;
+  width: min(480px, 92vw);
+  max-height: 82vh;
+  overflow: auto;
+  font-family: inherit;
+}
+dialog::backdrop { background: rgba(0,0,0,.4); }
+.dhead { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.dtitle { font-size: 18px; font-weight: 800; }
+.xbtn {
+  width: 36px; height: 36px;
+  border: none; background: var(--sand);
+  border-radius: 50%; font-size: 16px; cursor: pointer;
+}
+.citem { display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--hairline); padding: 10px 0; }
+.citem img { width: 52px; height: 52px; object-fit: cover; border-radius: 10px; background: var(--sand); }
+.cinfo { flex: 1; min-width: 0; }
+.cinfo .pname { font-size: 13px; }
+.cinfo .pdetail { font-size: 11px; }
+.linetotal { font-weight: 700; font-size: 13px; white-space: nowrap; }
+.total { display: flex; justify-content: space-between; font-weight: 800; font-size: 17px; margin: 14px 0 6px; }
+.hint { font-size: 12px; color: var(--ink2); margin-bottom: 12px; }
+.wabtn {
+  display: block;
+  text-align: center;
+  background: #25d366;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 16px;
+  border-radius: 10px;
+  padding: 14px;
+}
+.empty { color: var(--ink2); font-size: 14px; text-align: center; padding: 12px 0; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">موبايل زون<small>الدفع عند الاستلام</small></div>
+    <button class="cartbtn" id="cartBtn" type="button">السلة فاضية</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <h1>كل إكسسوارات موبايلك في مكان واحد</h1>
+    <p>اختار اللي محتاجه، ضيفه للسلة، وابعت طلبك بضغطة واحدة على واتساب.</p>
+  </div>
+
+  <div class="cats" id="cats"></div>
+  <div class="grid" id="grid"></div>
+  <p class="note" id="countNote"></p>
+
+  <div class="demobox">
+    <b>ده نموذج تجريبي:</b> المنتجات والصور والأسعار هنا للعرض بس، وهتتبدل بمنتجاتك وصورك وأسعارك الحقيقية، واسم المتجر هيتحط اسم محلك.
+  </div>
+
+  <section class="why">
+    <h2>ليه تطلب مننا؟</h2>
+    <ol>
+      <li>تدفع كاش عند الاستلام، من غير أي دفع إلكتروني.</li>
+      <li>توصيل لكل المحافظات خلال يومين لثلاثة.</li>
+      <li>لو المنتج فيه عيب مصنعي، بنستبدله فورا.</li>
+    </ol>
+  </section>
+
+  <section class="info">
+    <h2>التوصيل والدفع</h2>
+    <div class="facts">
+      <div class="fact"><b>التوصيل</b><span>كل محافظات مصر</span></div>
+      <div class="fact"><b>مدة التوصيل</b><span>من يومين لثلاثة</span></div>
+      <div class="fact"><b>الدفع</b><span>كاش عند الاستلام</span></div>
+      <div class="fact"><b>تكلفة الشحن</b><span>بتتحدد حسب المحافظة وبتتأكد في الواتساب</span></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <b>موبايل زون</b> - اطلب بضغطة على واتساب<br>
+  تصميم وتنفيذ ZAYROX
+</footer>
+
+<dialog id="cartDlg">
+  <div class="dhead">
+    <span class="dtitle">سلة الطلب</span>
+    <button class="xbtn" id="closeDlg" type="button" aria-label="اقفل">✕</button>
+  </div>
+  <div id="cartBody"></div>
+</dialog>
+
+<script>
+const SHOP_WA = '201501226917';
+const AR = {'0':'٠','1':'١','2':'٢','3':'٣','4':'٤','5':'٥','6':'٦','7':'٧','8':'٨','9':'٩'};
+const ar = n => String(n).replace(/[0-9]/g, d => AR[d]);
+const egp = n => ar(n) + ' ج.م';
+
+const products = [
+  { id:'case-clear', name:'جراب شفاف سيليكون', detail:'حماية من غير ما يخبي شكل الموبايل', price:75, cat:'جرابات', img:'photos/case-clear.png', alt:'جراب سيليكون شفاف بجانب موبايل' },
+  { id:'case-leather', name:'جراب جلد كلاسيك', detail:'شكل شيك وملمس مريح', price:180, cat:'جرابات', img:'photos/case-leather.png', alt:'موبايل في جراب جلد' },
+  { id:'charger', name:'شاحن سريع USB', detail:'شحن أسرع وأمان لبطاريتك', price:250, cat:'شواحن وكابلات', img:'photos/charger.png', alt:'شاحن حائط أبيض USB' },
+  { id:'cable', name:'كابل Type-C مضفر', detail:'يتحمل الشد والاستخدام اليومي', price:90, cat:'شواحن وكابلات', img:'photos/cable.png', alt:'كابل Type-C أبيض' },
+  { id:'powerbank', name:'باور بانك ١٠٠٠٠', detail:'شحنة كاملة وأنت في الشارع', price:550, cat:'شواحن وكابلات', img:'photos/powerbank.png', alt:'باور بانك أسود بشاشة عرض' },
+  { id:'earbuds', name:'سماعة بلوتوث لاسلكية', detail:'صوت صافي وعلبة شحن', price:350, cat:'سماعات', img:'photos/earbuds.png', alt:'سماعات لاسلكية بيضاء مع علبتها' },
+  { id:'earphones-wired', name:'سماعة سلكية', detail:'عملية وسعرها في المتناول', price:120, cat:'سماعات', img:'photos/earphones-wired.png', alt:'سماعة سلكية بيضاء' },
+  { id:'speaker', name:'سبيكر بلوتوث', detail:'صوت عالي للتجميعات', price:450, cat:'سماعات', img:'photos/speaker.jpg', alt:'سبيكر بلوتوث' },
+  { id:'protector', name:'اسكرينة زجاج', detail:'طبقة حماية ضد الكسر والخدش', price:60, cat:'إكسسوارات', img:'photos/protector.png', alt:'زجاجة حماية فوق شاشة موبايل' },
+  { id:'carholder', name:'حامل موبايل للعربية', detail:'ثابت على التابلوه للخرايط', price:150, cat:'إكسسوارات', img:'photos/carholder.jpg', alt:'موبايل على حامل داخل عربية' },
+  { id:'smartwatch', name:'ساعة سمارت', detail:'إشعاراتك ومكالماتك من إيدك', price:850, cat:'إكسسوارات', img:'photos/smartwatch.png', alt:'ساعة ذكية في المعصم' },
+  { id:'ringlight', name:'رينج لايت', detail:'إضاءة مظبوطة لفيديوهاتك', price:300, cat:'إكسسوارات', img:'photos/ringlight.png', alt:'رينج لايت على حامل مع موبايل' },
+];
+const cats = ['الكل', 'جرابات', 'شواحن وكابلات', 'سماعات', 'إكسسوارات'];
+let curCat = 'الكل';
+const cart = {};
+
+const grid = document.getElementById('grid');
+const catsEl = document.getElementById('cats');
+const cartBtn = document.getElementById('cartBtn');
+const dlg = document.getElementById('cartDlg');
+const cartBody = document.getElementById('cartBody');
+const countNote = document.getElementById('countNote');
+
+function renderCats() {
+  catsEl.innerHTML = '';
+  cats.forEach(c => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'cat' + (c === curCat ? ' on' : '');
+    b.textContent = c;
+    b.onclick = () => { curCat = c; renderCats(); renderGrid(); };
+    catsEl.appendChild(b);
+  });
+}
+
+function cartCount() { return Object.values(cart).reduce((s, q) => s + q, 0); }
+function cartTotal() { return products.reduce((s, p) => s + (cart[p.id] || 0) * p.price, 0); }
+
+function renderCartBtn() {
+  const n = cartCount();
+  cartBtn.textContent = n > 0 ? `السلة: ${ar(n)} قطعة - ${egp(cartTotal())}` : 'السلة فاضية';
+}
+
+function renderGrid() {
+  const shown = curCat === 'الكل' ? products : products.filter(p => p.cat === curCat);
+  grid.innerHTML = '';
+  shown.forEach(p => {
+    const qty = cart[p.id] || 0;
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `
+      <img src="${p.img}" alt="${p.alt}" loading="lazy">
+      <div class="pname">${p.name}</div>
+      <div class="pdetail">${p.detail}</div>
+      <div class="prow">
+        <span class="price">${egp(p.price)}</span>
+        ${qty === 0
+          ? `<button class="add" type="button" data-add="${p.id}">ضيف للسلة</button>`
+          : `<span class="stepper">
+               <button class="step" type="button" data-dec="${p.id}" aria-label="نقص">−</button>
+               <span class="qty">${ar(qty)}</span>
+               <button class="step" type="button" data-inc="${p.id}" aria-label="زود">+</button>
+             </span>`}
+      </div>`;
+    grid.appendChild(card);
+  });
+  countNote.textContent = `${ar(shown.length)} منتج من ${ar(products.length)}. صور وأسعار للعرض فقط.`;
+}
+
+grid.addEventListener('click', e => {
+  const t = e.target;
+  if (t.dataset.add || t.dataset.inc) {
+    const id = t.dataset.add || t.dataset.inc;
+    cart[id] = (cart[id] || 0) + 1;
+  } else if (t.dataset.dec) {
+    const id = t.dataset.dec;
+    if ((cart[id] || 0) <= 1) delete cart[id]; else cart[id]--;
+  } else return;
+  renderGrid(); renderCartBtn(); renderCartBody();
+});
+
+function renderCartBody() {
+  const items = products.filter(p => cart[p.id] > 0);
+  if (items.length === 0) {
+    cartBody.innerHTML = '<p class="empty">السلة فاضية. ضيف منتجات الأول وبعدين ابعت الطلب.</p>';
+    return;
+  }
+  const total = cartTotal();
+  const lines = items.map(p => `- ${p.name} ×${ar(cart[p.id])} = ${egp(cart[p.id] * p.price)}`);
+  const msg = ['طلب جديد من المتجر:', ...lines, `الإجمالي: ${egp(total)}`, '(الدفع عند الاستلام)'].join('\n');
+  const waUrl = `https://wa.me/${SHOP_WA}?text=${encodeURIComponent(msg)}`;
+  cartBody.innerHTML = `
+    ${items.map(p => `
+      <div class="citem">
+        <img src="${p.img}" alt="${p.alt}">
+        <div class="cinfo">
+          <div class="pname">${p.name}</div>
+          <div class="pdetail">${egp(p.price)} للقطعة</div>
+        </div>
+        <span class="stepper">
+          <button class="step" type="button" data-cdec="${p.id}" aria-label="نقص">−</button>
+          <span class="qty">${ar(cart[p.id])}</span>
+          <button class="step" type="button" data-cinc="${p.id}" aria-label="زود">+</button>
+        </span>
+        <span class="linetotal">${egp(cart[p.id] * p.price)}</span>
+      </div>`).join('')}
+    <div class="total"><span>الإجمالي</span><span class="price">${egp(total)}</span></div>
+    <p class="hint">لما تدوس زرار الطلب، واتساب هيتفتح برسالة فيها كل تفاصيل طلبك جاهزة، تبعتها وخلاص.</p>
+    <a class="wabtn" href="${waUrl}" target="_blank" rel="noopener">اطلب عبر واتساب</a>`;
+}
+
+cartBody.addEventListener('click', e => {
+  const t = e.target;
+  if (t.dataset.cinc) { cart[t.dataset.cinc]++; }
+  else if (t.dataset.cdec) {
+    const id = t.dataset.cdec;
+    if ((cart[id] || 0) <= 1) delete cart[id]; else cart[id]--;
+  } else return;
+  renderGrid(); renderCartBtn(); renderCartBody();
+});
+
+cartBtn.onclick = () => { renderCartBody(); dlg.showModal(); };
+document.getElementById('closeDlg').onclick = () => dlg.close();
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+
+renderCats(); renderGrid(); renderCartBtn();
+</script>
+</body>
+</html>
